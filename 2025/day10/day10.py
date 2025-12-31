@@ -1,4 +1,5 @@
 from collections import defaultdict
+from z3 import *
 from itertools import combinations
 
 
@@ -9,7 +10,6 @@ def parse_input(s: str):
 
     for line in content:
         arr = line.split(" ")
-        n = len(arr)
         buttons = []
         for button in arr[1:-1]:
             buttons.append(
@@ -59,45 +59,35 @@ def solve_silver(s: str):
     print(f"[SILVER] {total_presses}")
 
 
-def press_gold(start, button):
-    for i in button:
-        start[i] += 1
-
-
-# 1 Equal, -1 Invalid, 0 Less than
-def check_gold(curr, goal):
-    for i in range(len(curr)):
-        if curr[i] > goal[i]:
-            return -1
-        if curr[i] < goal[i]:
-            return 0
-    return 1
-
-
 def solve_gold(s: str):
     machines = parse_input(s)
     total_presses = 0
-    max_buttons = max([len(buttons) for _, buttons, goal in machines])
 
-    # for _, buttons, goal in machines:
-    #     button_map = defaultdict(list)
+    for _, buttons, goal in machines:
+        button_map = defaultdict(set)
 
-    #     def solve_i(curr, goal, i):
-    #         combs = button_map[i]
+        for i in range(len(buttons)):
+            button = buttons[i]
+            for j in button:
+                button_map[j].add(i)
 
-    #     for button in buttons:
-    #         for i in button:
-    #             button_map[i].append(button)
-    #     curr = [0] * len(goal)
-    #     for button in buttons:
-    #         press_gold(curr, button)
+        x = [Int("x%s" % i) for i in range(len(buttons))]
+        opt = Optimize()
 
-    #     print(curr)
-    #     return
+        for i in range(len(goal)):
+            opt.add(sum(x[var] for var in button_map[i]) == goal[i])
 
-    print(max_buttons)
-    print(f"[GOLD] ")
+        for var in x:
+            opt.add(var >= 0)
+
+        opt.minimize(sum(x))
+        opt.check()
+        m = opt.model()
+
+        total = sum(m[var].as_long() for var in x)
+        total_presses += total
+    print(f"[GOLD] {total_presses}")
 
 
-# solve_silver("input.txt")
-solve_gold("example.txt")
+solve_silver("input.txt")
+solve_gold("input.txt")
