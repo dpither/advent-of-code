@@ -6,14 +6,10 @@ def parse_input(s: str):
 def solve_silver(s: str):
     _ = parse_input(s)
 
-    print(f"[SILVER] ")
-
 
 def solve_gold(s: str):
     _ = parse_input(s)
 
-    print(f"[GOLD] ")
 
-
-solve_silver("example.txt")
-solve_gold("example.txt")
+print(f"[SILVER] {solve_silver("example.txt")}")
+print(f"[GOLD] {solve_gold("example.txt")}")
