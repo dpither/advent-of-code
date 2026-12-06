@@ -3,13 +3,13 @@ def parse_input(s: str):
     content = file.read()
 
 
-def solve_silver(s: str):
+def solve_p1(s: str):
     _ = parse_input(s)
 
 
-def solve_gold(s: str):
+def solve_p2(s: str):
     _ = parse_input(s)
 
 
-print(f"[SILVER] {solve_silver("example.txt")}")
-print(f"[GOLD] {solve_gold("example.txt")}")
+print(f"[PART 1] {solve_p1("example.txt")}")
+print(f"[PART 2] {solve_p2("example.txt")}")
